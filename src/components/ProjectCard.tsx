@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { ExternalLink, Layers, Cpu, Code2, Network, CheckCircle2 } from "lucide-react";
+import { ExternalLink, Layers, Cpu, Code2, Network, CheckCircle2, Users2 } from "lucide-react";
 
 const GithubIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
@@ -21,6 +21,7 @@ export interface ProjectData {
   githubLink?: string;
   accent: "blue" | "purple" | "cyan" | "indigo" | "green";
   image?: string;
+  team?: string[];
 }
 
 interface ProjectCardProps {
@@ -249,6 +250,36 @@ export default function ProjectCard({ project, idx }: ProjectCardProps) {
                 <span className="text-[10px] text-slate-500 italic font-semibold">Academic Engineering Project</span>
               )}
             </div>
+
+            {/* Team Credits */}
+            {project.team && project.team.length > 0 && (
+              <div className="mt-5 pt-4 border-t border-slate-800/60">
+                <div className="flex items-center gap-2 mb-2.5">
+                  <Users2 className="w-3.5 h-3.5 text-slate-500" />
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Team</span>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {project.team.map((member, i) => (
+                    <span
+                      key={i}
+                      className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-900/80 border border-slate-800/80 text-slate-400"
+                    >
+                      <span
+                        className="w-4 h-4 rounded-full flex items-center justify-center text-[8px] font-extrabold text-white shrink-0"
+                        style={{
+                          background: project.accent === "green" ? "#059669" :
+                                      project.accent === "cyan" ? "#0891b2" :
+                                      project.accent === "purple" ? "#7c3aed" : "#2563eb"
+                        }}
+                      >
+                        {member.charAt(0)}
+                      </span>
+                      {member}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>

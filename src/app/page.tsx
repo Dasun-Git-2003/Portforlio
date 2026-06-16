@@ -92,19 +92,20 @@ const projects: ProjectData[] = [
   },
   {
     title: "Grocery Management System — WMT",
-    description: "A full-stack grocery delivery mobile application built as a Year 2 Web and Mobile Technology group project at SLIIT. The system supports two user roles — Admin and Customer — with a complete order lifecycle from browsing to delivery confirmation. Customers can browse stores & products, add to cart, place orders, track deliveries in real time, and make payments via Stripe, bank transfer, or cash on delivery. Admins manage products, stores, orders, payments, delivery tracking, and customer support tickets.",
+    description: "A full-stack grocery delivery mobile application built as a Year 2 Web and Mobile Technology group project at SLIIT. The system supports two user roles — Admin and Customer — with a complete order lifecycle from browsing to delivery confirmation. Customers browse stores & products, add to cart, place orders, track deliveries in real time, pay via Stripe card, bank transfer, or cash on delivery, and raise support tickets. Admins manage products, stores, orders, payments, delivery tracking, and customer support tickets. Built with an amazing team 🤝 — Dilmi Amarakoon · Binithi Jayaweera · Pamuditha Athukorala · Sakith Nishshanka · Dasun Dilshan.",
     features: [
-      "Dual role system: Customer & Admin with role-based routing via React Navigation",
+      "Dual role system: Customer & Admin with React Navigation role-based routing",
       "Full order lifecycle: browse → cart → checkout → real-time delivery tracking",
-      "Stripe API payment integration with card, bank transfer & cash on delivery",
-      "JWT authentication with bcrypt hashing and OTP email-based password reset",
-      "Customer support ticket system for issue management and resolution",
-      "Nodemailer + Gmail SMTP for order confirmations and OTP notifications"
+      "Stripe API payments: card, bank transfer & cash on delivery with refund oversight",
+      "JWT + bcrypt authentication with OTP email-based password reset via Nodemailer",
+      "Customer support ticket system with admin response & resolution workflow",
+      "Base64 image handling via expo-image-picker for product & store uploads"
     ],
-    tech: ["React Native", "Expo", "Node.js", "Express.js", "MongoDB", "Stripe", "JWT"],
+    tech: ["React Native", "Expo", "Node.js", "Express.js", "MongoDB", "Mongoose", "Stripe", "JWT", "Nodemailer"],
     accent: "green",
     image: "/grocery.png",
     githubLink: "https://github.com/dasun-weerarathna/grocery-wmt",
+    team: ["Dilmi Amarakoon", "Binithi Jayaweera", "Pamuditha Athukorala", "Sakith Nishshanka", "Dasun Dilshan"],
   },
 ];
 
