@@ -90,6 +90,22 @@ const projects: ProjectData[] = [
     accent: "purple",
     image: "/smarthome.png",
   },
+  {
+    title: "Grocery Management System — WMT",
+    description: "A full-stack grocery delivery mobile application built as a Year 2 Web and Mobile Technology group project at SLIIT. The system supports two user roles — Admin and Customer — with a complete order lifecycle from browsing to delivery confirmation. Customers can browse stores & products, add to cart, place orders, track deliveries in real time, and make payments via Stripe, bank transfer, or cash on delivery. Admins manage products, stores, orders, payments, delivery tracking, and customer support tickets.",
+    features: [
+      "Dual role system: Customer & Admin with role-based routing via React Navigation",
+      "Full order lifecycle: browse → cart → checkout → real-time delivery tracking",
+      "Stripe API payment integration with card, bank transfer & cash on delivery",
+      "JWT authentication with bcrypt hashing and OTP email-based password reset",
+      "Customer support ticket system for issue management and resolution",
+      "Nodemailer + Gmail SMTP for order confirmations and OTP notifications"
+    ],
+    tech: ["React Native", "Expo", "Node.js", "Express.js", "MongoDB", "Stripe", "JWT"],
+    accent: "green",
+    image: "/grocery.png",
+    githubLink: "https://github.com/dasun-weerarathna/grocery-wmt",
+  },
 ];
 
 // Certifications list
@@ -130,6 +146,7 @@ export default function Home() {
           if (projectFilter === "AI/ML") return p.tech.includes("Scikit-Learn") || p.tech.includes("Python");
           if (projectFilter === "Web") return p.tech.includes("JSP") || p.tech.includes("CSS");
           if (projectFilter === "IoT") return p.tech.includes("IoT") || p.tech.includes("ESP32");
+          if (projectFilter === "Mobile") return p.tech.includes("React Native") || p.tech.includes("Expo");
           return true;
         });
 
@@ -424,7 +441,7 @@ export default function Home() {
 
           {/* Filtering buttons */}
           <div className="flex justify-center items-center gap-3 mb-12">
-            {["All", "AI/ML", "Web", "IoT"].map((filter) => (
+            {["All", "AI/ML", "Web", "IoT", "Mobile"].map((filter) => (
               <button
                 key={filter}
                 onClick={() => setProjectFilter(filter)}

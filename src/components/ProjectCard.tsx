@@ -19,7 +19,7 @@ export interface ProjectData {
   projectLink?: string;
   webLink?: string;
   githubLink?: string;
-  accent: "blue" | "purple" | "cyan" | "indigo";
+  accent: "blue" | "purple" | "cyan" | "indigo" | "green";
   image?: string;
 }
 
@@ -67,6 +67,7 @@ export default function ProjectCard({ project, idx }: ProjectCardProps) {
     purple: "border-purple-500/20 hover:border-purple-500/40 card-glow-purple",
     cyan: "border-cyan-500/20 hover:border-cyan-500/40 card-glow-cyan",
     indigo: "border-indigo-500/20 hover:border-indigo-500/40 card-glow-blue",
+    green: "border-emerald-500/20 hover:border-emerald-500/40 card-glow-blue",
   };
 
   const bgGlowAccents = {
@@ -74,6 +75,7 @@ export default function ProjectCard({ project, idx }: ProjectCardProps) {
     purple: "from-purple-600/5 via-transparent to-transparent",
     cyan: "from-cyan-600/5 via-transparent to-transparent",
     indigo: "from-indigo-600/5 via-transparent to-transparent",
+    green: "from-emerald-600/5 via-transparent to-transparent",
   };
 
   const isEven = idx % 2 === 0;
@@ -113,7 +115,8 @@ export default function ProjectCard({ project, idx }: ProjectCardProps) {
             style={{
               background: project.accent === "blue" ? "#3b82f6" : 
                           project.accent === "purple" ? "#a78bfa" : 
-                          project.accent === "cyan" ? "#22d3ee" : "#6366f1"
+                          project.accent === "cyan" ? "#22d3ee" : 
+                          project.accent === "green" ? "#10b981" : "#6366f1"
             }}
           />
 
@@ -183,7 +186,8 @@ export default function ProjectCard({ project, idx }: ProjectCardProps) {
                       style={{
                         color: project.accent === "blue" ? "#3b82f6" : 
                                project.accent === "purple" ? "#a78bfa" : 
-                               project.accent === "cyan" ? "#22d3ee" : "#6366f1"
+                               project.accent === "cyan" ? "#22d3ee" : 
+                               project.accent === "green" ? "#10b981" : "#6366f1"
                       }}
                     />
                     <span className="leading-tight">{feature}</span>
