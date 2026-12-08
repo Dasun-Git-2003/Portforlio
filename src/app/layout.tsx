@@ -9,6 +9,7 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import CustomCursor from "@/components/CustomCursor";
+import ServiceWorkerCleanup from "@/components/ServiceWorkerCleanup";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
 const outfit = Outfit({
@@ -73,6 +74,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col text-slate-100 font-sans selection:bg-purple-500/30 selection:text-purple-200">
         <ThemeProvider>
+          <ServiceWorkerCleanup />
           <CustomCursor />
           {children}
         </ThemeProvider>
