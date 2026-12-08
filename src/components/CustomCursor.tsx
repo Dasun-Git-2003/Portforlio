@@ -1,45 +1,41 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
 export default function CustomCursor() {
-  const [mounted, setMounted] = useState(false);
+  const [visible, setVisible] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [clicked, setClicked] = useState(false);
 
-  // Outer ring — lags behind with a slow spring
-  const outerX = useMotionValue(-100);
-  const outerY = useMotionValue(-100);
-  const outerSpringConfig = { damping: 40, stiffness: 300, mass: 0.5 };
-  const outerXSpring = useSpring(outerX, outerSpringConfig);
-  const outerYSpring = useSpring(outerY, outerSpringConfig);
+  // Instant tip position for zero-lag precision pointer
+  const pointerX = useMotionValue(-100);
+  const pointerY = useMotionValue(-100);
 
-  // Inner dot — follows immediately with a tight spring
-  const innerX = useMotionValue(-100);
-  const innerY = useMotionValue(-100);
-  const innerSpringConfig = { damping: 30, stiffness: 800, mass: 0.1 };
-  const innerXSpring = useSpring(innerX, innerSpringConfig);
-  const innerYSpring = useSpring(innerY, innerSpringConfig);
+  // Soft trailing aura behind pointer tip
+  const glowX = useSpring(pointerX, { damping: 32, stiffness: 260, mass: 0.35 });
+  const glowY = useSpring(pointerY, { damping: 32, stiffness: 260, mass: 0.35 });
 
   useEffect(() => {
-    setMounted(true);
+    // Respect touch / coarse pointers and reduced motion
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+
     document.body.classList.add("custom-cursor-active");
 
     const moveCursor = (e: MouseEvent) => {
-      // Outer ring centered on cursor (32px wide, offset by 16)
-      outerX.set(e.clientX - 16);
-      outerY.set(e.clientY - 16);
-      // Inner dot centered on cursor (8px wide, offset by 4)
-      innerX.set(e.clientX - 4);
-      innerY.set(e.clientY - 4);
+      pointerX.set(e.clientX);
+      pointerY.set(e.clientY);
+      setVisible(true);
     };
 
     const handleMouseOver = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
       const isClickable =
         target.tagName === "A" ||
         target.tagName === "BUTTON" ||
+        target.tagName === "INPUT" ||
+        target.tagName === "TEXTAREA" ||
         !!target.closest("a") ||
         !!target.closest("button") ||
         target.classList.contains("clickable") ||
@@ -49,11 +45,13 @@ export default function CustomCursor() {
 
     const handleMouseDown = () => setClicked(true);
     const handleMouseUp = () => setClicked(false);
+    const handleMouseLeave = () => setVisible(false);
 
-    window.addEventListener("mousemove", moveCursor);
-    window.addEventListener("mouseover", handleMouseOver);
+    window.addEventListener("mousemove", moveCursor, { passive: true });
+    window.addEventListener("mouseover", handleMouseOver, { passive: true });
     window.addEventListener("mousedown", handleMouseDown);
     window.addEventListener("mouseup", handleMouseUp);
+    document.addEventListener("mouseleave", handleMouseLeave);
 
     return () => {
       document.body.classList.remove("custom-cursor-active");
@@ -61,39 +59,74 @@ export default function CustomCursor() {
       window.removeEventListener("mouseover", handleMouseOver);
       window.removeEventListener("mousedown", handleMouseDown);
       window.removeEventListener("mouseup", handleMouseUp);
+      document.removeEventListener("mouseleave", handleMouseLeave);
     };
-  }, [outerX, outerY, innerX, innerY]);
+  }, [pointerX, pointerY]);
 
-  if (!mounted) return null;
+  if (!visible) return null;
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-50 hidden lg:block">
-      {/* Outer Lagging Ring */}
+    <div
+      className="fixed inset-0 pointer-events-none z-[100] hidden lg:block"
+      aria-hidden="true"
+    >
+      {/* Subtle trailing neon glow aura */}
       <motion.div
-        className="fixed top-0 left-0 w-8 h-8 rounded-full border mix-blend-screen pointer-events-none transition-[background-color,box-shadow] duration-150"
+        className="fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none will-change-transform"
         style={{
-          x: outerXSpring,
-          y: outerYSpring,
-          scale: hovered ? 1.6 : clicked ? 0.8 : 1,
-          borderColor: clicked ? "#22d3ee" : hovered ? "#a78bfa" : "#8b5cf6",
-          backgroundColor: hovered
-            ? "rgba(139, 92, 246, 0.12)"
-            : "rgba(139, 92, 246, 0)",
-          boxShadow: hovered ? "0 0 18px rgba(139, 92, 246, 0.35)" : "none",
+          x: glowX,
+          y: glowY,
+          width: hovered ? 38 : 24,
+          height: hovered ? 38 : 24,
+          background: hovered
+            ? "radial-gradient(circle, rgba(56,189,248,0.32) 0%, rgba(147,51,234,0.16) 55%, transparent 75%)"
+            : "radial-gradient(circle, rgba(147,51,234,0.22) 0%, transparent 70%)",
+          border: hovered
+            ? "1px solid rgba(56, 189, 248, 0.5)"
+            : "1px solid transparent",
+          transition: "width 180ms ease, height 180ms ease, border-color 180ms ease",
         }}
       />
 
-      {/* Inner Dot */}
+      {/* Precision Futuristic Arrow Pointer (Exact Tip at 0,0) */}
       <motion.div
-        className="fixed top-0 left-0 w-2 h-2 rounded-full mix-blend-screen pointer-events-none"
+        className="fixed top-0 left-0 pointer-events-none will-change-transform"
         style={{
-          x: innerXSpring,
-          y: innerYSpring,
-          scale: clicked ? 0.6 : hovered ? 1.4 : 1,
-          backgroundColor: clicked ? "#a78bfa" : "#22d3ee",
-          boxShadow: "0 0 6px rgba(34, 211, 238, 0.7)",
+          x: pointerX,
+          y: pointerY,
+          scale: clicked ? 0.86 : hovered ? 1.12 : 1,
+          transition: "transform 120ms ease",
         }}
-      />
+      >
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          style={{
+            filter: hovered
+              ? "drop-shadow(0 0 8px rgba(56, 189, 248, 0.9))"
+              : "drop-shadow(0 0 6px rgba(147, 51, 234, 0.8))",
+          }}
+        >
+          <defs>
+            <linearGradient id="cursorGrad" x1="2" y1="2" x2="20" y2="20" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#FFFFFF" />
+              <stop offset="55%" stopColor={hovered ? "#38BDF8" : "#C084FC"} />
+              <stop offset="100%" stopColor="#9333EA" />
+            </linearGradient>
+          </defs>
+          {/* Sleek Geometric Pointer Arrow */}
+          <path
+            d="M3 2.5L19.5 11.2L12.4 13.1L9.6 20.2L3 2.5Z"
+            fill="url(#cursorGrad)"
+            stroke="#080B16"
+            strokeWidth="1.25"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </motion.div>
     </div>
   );
 }

@@ -1,5 +1,12 @@
 import type { Metadata } from "next";
-import { Outfit, Inter } from "next/font/google";
+import {
+  Outfit,
+  Inter,
+  Unbounded,
+  Great_Vibes,
+  Space_Grotesk,
+  JetBrains_Mono,
+} from "next/font/google";
 import "./globals.css";
 import CustomCursor from "@/components/CustomCursor";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -16,14 +23,38 @@ const inter = Inter({
   weight: ["300", "400", "500", "600", "700"],
 });
 
+const unbounded = Unbounded({
+  subsets: ["latin"],
+  variable: "--font-unbounded",
+  weight: ["700", "800", "900"],
+});
+
+const greatVibes = Great_Vibes({
+  subsets: ["latin"],
+  variable: "--font-signature",
+  weight: ["400"],
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  weight: ["500", "600", "700"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  weight: ["400", "500", "600", "700"],
+});
+
 export const metadata: Metadata = {
-  title: "Dasun Dilshan Weerarathna | Data Scientist & AI/ML Engineer",
-  description: "Professional portfolio of Dasun Dilshan Weerarathna, an aspiring Data Scientist, AI/ML Engineer, and Full-Stack Developer specializing in building intelligent systems, predictive models, and scalable applications.",
-  keywords: ["Dasun Dilshan Weerarathna", "Data Scientist", "AI Engineer", "Machine Learning", "Software Developer", "SLIIT Data Science", "Portfolio"],
-  authors: [{ name: "Dasun Dilshan Weerarathna" }],
+  title: "Dasun Dilshan | AI/ML Engineer & Data Scientist",
+  description: "Professional portfolio of Dasun Dilshan, an AI & Machine Learning undergraduate specializing in Agentic AI, Generative AI, Computer Vision, Data Science, and full-stack software engineering.",
+  keywords: ["Dasun Dilshan", "Data Scientist", "AI Engineer", "Machine Learning", "Agentic AI", "Software Developer", "SLIIT", "Portfolio"],
+  authors: [{ name: "Dasun Dilshan" }],
   openGraph: {
-    title: "Dasun Dilshan Weerarathna | Data Science & AI Portfolio",
-    description: "Intelligent systems, predictive models, and scalable full-stack applications.",
+    title: "Dasun Dilshan | AI/ML & Data Science Portfolio",
+    description: "Intelligent systems, Agentic AI, predictive models, and scalable full-stack applications.",
     type: "website",
     locale: "en_US",
   },
@@ -37,7 +68,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${outfit.variable} ${inter.variable} font-sans h-full antialiased dark`}
+      className={`${outfit.variable} ${inter.variable} ${unbounded.variable} ${greatVibes.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} font-sans h-full antialiased dark`}
       style={{ scrollBehavior: "smooth" }}
     >
       <body className="min-h-full flex flex-col text-slate-100 font-sans selection:bg-purple-500/30 selection:text-purple-200">
